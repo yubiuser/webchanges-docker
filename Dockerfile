@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
-ARG webchanges_tag=v3.40.0
+ARG webchanges_tag=v3.40.1
 
-FROM python:3.15.0-alpine3.24 AS builder
+FROM python:3.15.3-alpine3.24 AS builder
 ARG webchanges_tag
 ENV PYTHONUTF8=1
 
@@ -61,7 +61,7 @@ RUN python3 -m PyInstaller -F --strip webchanges.py
 
 
 
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS deploy
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS deploy
 ENV APP_USER=webchanges
 ENV PYTHONUTF8=1
 RUN apk add --no-cache tini
